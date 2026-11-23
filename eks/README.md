@@ -8,7 +8,7 @@ module "eks" {
 
   cluster_name        = "workshop-team-01"
   subnet_ids          = ["subnet-REPLACE_FIRST", "subnet-REPLACE_SECOND"]
-  public_access_cidrs = ["203.0.113.10/32"]
+  public_access_cidrs = ["WHATS_MY_IP/32"]
 }
 ```
 
