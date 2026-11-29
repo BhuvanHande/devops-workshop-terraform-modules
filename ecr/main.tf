@@ -51,3 +51,29 @@ resource "aws_ecr_repository_policy" "this" {
   repository = aws_ecr_repository.this.name
   policy     = var.repository_policy
 }
+
+resource "aws_iam_role_policy" "ecr_pull" {
+  count = var.pull_role_name == null ? 0 : 1
+
+  name = "ecr-pull-${replace(var.repository_name, "/", "-")}"
+  role = var.pull_role_name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "ecr:GetAuthorizationToken"
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:BatchGetImage",
+          "ecr:GetDownloadUrlForLayer",
+        ]
+        Resource = aws_ecr_repository.this.arn
+      },
+    ]
+  })
+}

@@ -85,6 +85,12 @@ variable "repository_policy" {
   }
 }
 
+variable "pull_role_name" {
+  description = "Name of an existing IAM role to grant ECR pull permissions. Leave null to skip."
+  type        = string
+  default     = null
+}
+
 variable "tags" {
   description = "AWS tags to assign to the repository."
   type        = map(string)
