@@ -55,7 +55,7 @@ resource "aws_ecr_repository_policy" "this" {
 resource "aws_iam_role_policy" "ecr_pull" {
   count = var.pull_role_name == null ? 0 : 1
 
-  name = "ecr-pull-${replace(var.repository_name, "/", "-")}"
+  name = "ecr-pull-push-${replace(var.repository_name, "/", "-")}"
   role = var.pull_role_name
   policy = jsonencode({
     Version = "2012-10-17"
@@ -71,6 +71,10 @@ resource "aws_iam_role_policy" "ecr_pull" {
           "ecr:BatchCheckLayerAvailability",
           "ecr:BatchGetImage",
           "ecr:GetDownloadUrlForLayer",
+          "ecr:InitiateLayerUpload",
+          "ecr:UploadLayerPart",
+          "ecr:CompleteLayerUpload",
+          "ecr:PutImage",
         ]
         Resource = aws_ecr_repository.this.arn
       },
