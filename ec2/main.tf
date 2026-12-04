@@ -76,7 +76,7 @@ resource "aws_instance" "this" {
   }
 
   tags = {
-    Name = "workshop-jenkins"
+    Name = var.instance_name
   }
 }
 
